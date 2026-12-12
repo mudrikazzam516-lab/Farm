@@ -8,15 +8,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip project
-        run: |
-          ls -la
-          unzip -q -o ./*.zip
-          ls -la
+        run: unzip -q -o ./*.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
-      - uses: android-actions/setup-android@v3
+      - name: Accept Android licenses
+        run: yes | "$ANDROID_HOME"/cmdline-tools/latest/bin/sdkmanager --licenses || true
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.7
