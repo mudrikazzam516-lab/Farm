@@ -8,7 +8,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip project
-        run: unzip -q HollowCreekFarm-APK-Project.zip
+        run: |
+          ls -la
+          unzip -q -o ./*.zip
+          ls -la
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -18,7 +21,7 @@ jobs:
         with:
           gradle-version: 8.7
       - name: Build debug APK
-        run: cd apk && gradle assembleDebug --no-daemon
+        run: cd apk && gradle assembleDebug --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: HollowCreekFarm-apk
